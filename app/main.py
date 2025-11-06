@@ -1,14 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import users_router
+from app.api import users_router, processing_router, labels_router
 from app.core.config import settings
 
 app = FastAPI(
     title=settings.app_name,
     debug=settings.debug,
     version="0.1.0",
-    description="FastAPI interview skeleton project with SQLite, Alembic, and CRUD operations"
+    description="FastAPI Gmail Email Labeling System with Anthropic Analysis"
 )
 
 # Configure CORS
@@ -22,6 +22,8 @@ app.add_middleware(
 
 # Include routers
 app.include_router(users_router)
+app.include_router(processing_router)
+app.include_router(labels_router)
 
 
 @app.get("/")
